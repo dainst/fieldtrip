@@ -1,0 +1,25 @@
+Package: fieldtrip
+Type: Package
+Title: Import from iDAI.field and Back (Title Case)
+Version: 0.1.0.9000
+Authors@R: c(
+    person(
+      "Lisa", "Steinmann",
+      email = "lisa.steinmann@dainst.de",
+      role = c("aut", "cre")
+    )
+  )
+Description: fieldtrip is an API client for the csv and geojson import 
+    and export API of iDAI.field. 
+License: GPL (>= 3)
+Depends: 
+    R (>= 4.0.0)
+Imports:
+    crul,
+    jsonlite
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Encoding: UTF-8
+LazyData: true
