@@ -87,6 +87,7 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   close(tmp)
 
   data <- read.csv(tmp_path)
+  unlink(tmp_path)
 
   return(data)
 }
