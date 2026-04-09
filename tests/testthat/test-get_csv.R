@@ -20,3 +20,19 @@ test_that("fails when password is wrong", {
   Sys.setenv("FIELD_PASSWORD" = "THIS_IS_NEVER_THE_PASSWORD")
   expect_error(get_csv(), "password")
 })
+
+test_that("fails when category or context is not character(1)", {
+  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  expect_error(get_csv(category = c(1, 2, 3)), "character")
+  expect_error(get_csv(context = c(1, 2, 3)), "character")
+
+  expect_error(get_csv(category = c("Pottery", "Find")), "character")
+  expect_error(get_csv(context = c("First", "Second")), "character")
+})
+
+test_that("returns field errors", {
+  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  expect_error(get_csv(category = "NotACategory"), "NotACategory")
+  expect_error(get_csv(combineHierarchicalRelations = "NotBoolean"), "combineHierarchicalRelations")
+  #expect_error(get_csv(context = "NotAContext"), "NotAContext")
+})

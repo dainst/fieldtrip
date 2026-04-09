@@ -37,21 +37,33 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
 
   query <- list()
   if (!missing(category)) {
+    if (!is.character(category) || length(category) != 1) stop("`category` is not a character of length 1")
     query <- append(query, list(category = category))
   }
   if (!missing(context)) {
+    if (!is.character(context) || length(context) != 1) stop("`context` is not a character of length 1")
     query <- append(query, list(context = context))
   }
   if (!missing(combineHierarchicalRelations)) {
-    if (isTRUE(combineHierarchicalRelations)) combineHierarchicalRelations <- "true"
-    if (isFALSE(combineHierarchicalRelations)) combineHierarchicalRelations <- "false"
+    combineHierarchicalRelations <- as.logical(combineHierarchicalRelations)
+    if (isTRUE(combineHierarchicalRelations)) {
+      combineHierarchicalRelations <- "true"
+    } else if (isFALSE(combineHierarchicalRelations)) {
+      combineHierarchicalRelations <- "false"
+    } else {
+      stop("combineHierarchicalRelations needs to be `TRUE` or `FALSE`")
+    }
     query <- append(query, list(combineHierarchicalRelations = combineHierarchicalRelations))
   }
 
   response <- client$get(path = "export/csv", query = query)
   if (response$status_code != 200) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
-    stop(msg$reason)
+    if ("error" %in% names(msg)) {
+      stop(msg$error)
+    } else (
+      stop(msg)
+    )
   }
 
   # add : use parse to get and display errors if request fails
