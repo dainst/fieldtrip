@@ -16,19 +16,29 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   if (pwd == "" || !is.character(pwd)) {
     # is pwd ever NA? without using unset = NA?
     pwd <- readline("Enter local synchronisation password from Field Desktop: ")
-    Sys.setenv(FIELD_PASSWORD = pwd)
+    Sys.setenv("FIELD_PASSWORD" = pwd)
   }
 
   client <- crul::HttpClient$new(
     url = "http://localhost:3000",
-    auth = crul::auth("R", pwd = pwd)
+    auth = crul::auth("R", pwd = pwd),
+    headers = list(`Content-Type` = "application/json",
+                    Accept = "application/json")
   )
 
-  info <- client$get(path = "info")$parse() #|> jsonlite::fromJSON()
-  # dont need this actually
-  message(info)
+  info <- client$get(path = "info")
+  info_msg <- jsonlite::fromJSON(info$parse(encoding = "UTF-8"))
+  if (info$status_code == 401) {
+    Sys.unsetenv("FIELD_PASSWORD")
+  }
+  if (info$status_code != 200) {
+    stop(info_msg$reason)
+  }
 
-  query <- list(category = category)
+  query <- list()
+  if (!missing(category)) {
+    query <- append(query, list(category = category))
+  }
   if (!missing(context)) {
     query <- append(query, list(context = context))
   }
@@ -39,10 +49,15 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   }
 
   response <- client$get(path = "export/csv", query = query)
+  if (response$status_code != 200) {
+    msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
+    stop(msg$reason)
+  }
+
   # add : use parse to get and display errors if request fails
   tmp_path <- tempfile(fileext = ".csv")
   tmp <- file(tmp_path, "w")
-  cat(response$parse(), file = tmp, sep = "\n")
+  cat(response$parse(encoding = "UTF-8"), file = tmp, sep = "\n")
   close(tmp)
 
   data <- read.csv(tmp_path)
