@@ -45,7 +45,7 @@ get_geojson <- function(context) {
     stop(info_msg$reason)
   }
 
-  query <- list()
+  query <- list(formatted = "false")
   if (!missing(context)) {
     if (!is.character(context) || length(context) != 1) stop("`context` is not a character of length 1")
     query <- append(query, list(context = context))
@@ -70,7 +70,7 @@ get_geojson <- function(context) {
     data <- sf::st_read(tmp_path)
   } else {
     message("Package 'sf' unavailable. Returning raw geojson-string.")
-    data <- readLines(tmp_path)
+    data <- readLines(tmp_path, warn = FALSE)
   }
 
   unlink(tmp_path)
