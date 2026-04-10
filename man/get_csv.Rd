@@ -36,5 +36,5 @@ data <- get_csv(category = "Pottery")
 }
 }
 \seealso{
-<https://field.idai.world/manual>
+\url{https://field.idai.world/manual}
 }

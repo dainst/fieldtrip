@@ -7,9 +7,14 @@
 #'
 #' @inheritParams get_csv
 #'
-#' @seealso <https://field.idai.world/manual>
+#' @seealso
+#' * <https://field.idai.world/manual>
+#' * [sf::st_read()]
 #'
-#' @returns A data.frame of the requested csv export from Field Desktop.
+#' @returns If package 'sf' is available: see [sf::st_read()]. If 'sf' is
+#' unavailable, returns the raw GeoJSON string. Both contain the geometries
+#' as exported from Field Desktop via the GeoJSON export.
+#'
 #' @export
 #'
 #' @examples
