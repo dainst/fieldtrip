@@ -53,14 +53,7 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   }
 
   response <- client$get(path = "export/csv", query = query)
-  if (response$status_code != 200) {
-    msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
-    if ("error" %in% names(msg)) {
-      stop(msg$error)
-    } else (
-      stop(msg)
-    )
-  }
+  handle_field_response(response)
 
   tmp_path <- tempfile(fileext = ".csv")
   tmp <- file(tmp_path, "w")

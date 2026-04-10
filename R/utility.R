@@ -62,3 +62,20 @@ make_field_client <- function(pwd) {
                    Accept = "application/json")
   )
 }
+
+#' Stops and displays errors returned by field
+#'
+#' @param response HttpResponse
+#'
+#' @returns Nothing
+#' @keywords internal
+handle_field_response <- function(response) {
+  if (response$status_code != 200) {
+    msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
+    if ("error" %in% names(msg)) {
+      stop(msg$error)
+    } else (
+      stop(msg)
+    )
+  }
+}

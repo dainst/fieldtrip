@@ -33,14 +33,7 @@ get_geojson <- function(context) {
   }
 
   response <- client$get(path = "export/geojson", query = query)
-  if (response$status_code != 200) {
-    msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
-    if ("error" %in% names(msg)) {
-      stop(msg$error)
-    } else (
-      stop(msg)
-    )
-  }
+  handle_field_response(response)
 
   tmp_path <- tempfile(fileext = ".geojson")
   tmp <- file(tmp_path, "w")
