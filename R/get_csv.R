@@ -27,12 +27,7 @@
 #' data <- get_csv(category = "Pottery")
 #' }
 get_csv <- function(category, context, combineHierarchicalRelations) {
-  pwd <- Sys.getenv("FIELD_PASSWORD")
-  if (pwd == "" || !is.character(pwd)) {
-    # is pwd ever NA? without using unset = NA?
-    pwd <- readline("Enter local synchronisation password from Field Desktop: ")
-    Sys.setenv("FIELD_PASSWORD" = pwd)
-  }
+  pwd <- field_password()
 
   client <- crul::HttpClient$new(
     url = "http://localhost:3000",

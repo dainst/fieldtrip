@@ -22,12 +22,7 @@
 #' data <- get_geojson(context = "T1")
 #' }
 get_geojson <- function(context) {
-  pwd <- Sys.getenv("FIELD_PASSWORD")
-  if (pwd == "" || !is.character(pwd)) {
-    # is pwd ever NA? without using unset = NA?
-    pwd <- readline("Enter local synchronisation password from Field Desktop: ")
-    Sys.setenv("FIELD_PASSWORD" = pwd)
-  }
+  pwd <- pwd <- field_password()
 
   client <- crul::HttpClient$new(
     url = "http://localhost:3000",
