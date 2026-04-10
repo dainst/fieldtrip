@@ -22,15 +22,8 @@
 #' data <- get_geojson(context = "T1")
 #' }
 get_geojson <- function(context) {
-  pwd <- pwd <- field_password()
-
-  client <- crul::HttpClient$new(
-    url = "http://localhost:3000",
-    auth = crul::auth("R", pwd = pwd),
-    headers = list(`Content-Type` = "application/json",
-                   Accept = "application/json")
-  )
-
+  pwd <- field_password()
+  client <- make_field_client(pwd = pwd)
   ping_field(client)
 
   query <- list(formatted = "false")

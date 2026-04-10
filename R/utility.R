@@ -42,3 +42,23 @@ ping_field <- function(client) {
     stop(info_msg$reason)
   }
 }
+
+#' New crul::HttpClient with Settings for Field Desktop
+#'
+#' @param pwd see [field_password()]
+#'
+#' @returns crul::HttpClient
+#' @keywords internal
+#'
+#' @examples
+#' \dontrun{
+#' make_field_client("hallo")
+#' }
+make_field_client <- function(pwd) {
+  crul::HttpClient$new(
+    url = "http://localhost:3000",
+    auth = crul::auth("R", pwd = pwd),
+    headers = list(`Content-Type` = "application/json",
+                   Accept = "application/json")
+  )
+}

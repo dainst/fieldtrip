@@ -28,14 +28,7 @@
 #' }
 get_csv <- function(category, context, combineHierarchicalRelations) {
   pwd <- field_password()
-
-  client <- crul::HttpClient$new(
-    url = "http://localhost:3000",
-    auth = crul::auth("R", pwd = pwd),
-    headers = list(`Content-Type` = "application/json",
-                    Accept = "application/json")
-  )
-
+  client <- make_field_client(pwd = pwd)
   ping_field(client)
 
   query <- list()
