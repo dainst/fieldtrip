@@ -2,8 +2,10 @@ client <- crul::HttpClient$new(
   url = "http://localhost:3000",
   auth = crul::auth("R", pwd = "hallo")
 )
+check_result <- try(client$get("info")$status_code == 200, silent = TRUE)
+if (inherits(check_result, "try-error")) check_result <- FALSE
 skip_if_not(
-  condition = client$get("info")$status_code == 200,
+  condition = check_result,
   message = "Field Desktop not available."
 )
 
