@@ -26,3 +26,34 @@ test_that("returns field errors", {
   #expect_error(get_geojson(context = "SU0"), "SU0")
 })
 
+
+
+
+# ---------- Geometry
+test_that("returns string when sf is unavailable", {
+  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  with_mocked_bindings(
+    requireNamespace = function(...) FALSE,
+    .package = "base",
+    {
+      expect_message(
+        result <- get_geojson(context = "T1"),
+        "sf"
+      )
+      expect_type(result, "character")
+      expect_length(result, 1)
+      expect_true(grepl("identifier", result))
+    }
+  )
+})
+
+# Only SF
+skip_if_not_installed("sf")
+test_that("returns sf when sf is available", {
+  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  info <- capture_output(result <- get_geojson(context = "T1"))
+  expect_true(grepl("feature collection", info))
+  expect_s3_class(result, "sf")
+  expect_true("identifier" %in% names(result))
+})
+
