@@ -61,9 +61,14 @@ get_geojson <- function(context) {
   cat(response$parse(encoding = "UTF-8"), file = tmp)
   close(tmp)
 
-  data <- jsonlite::read_json(tmp_path)
-  unlink(tmp_path)
+  if(requireNamespace("sf")) {
+    data <- sf::st_read(tmp_path)
+  } else {
+    message("Package 'sf' unavailable. Returning raw geojson-string.")
+    data <- readLines(tmp_path)
+  }
 
+  unlink(tmp_path)
   return(data)
 }
 
