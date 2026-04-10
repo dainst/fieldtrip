@@ -36,14 +36,7 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
                     Accept = "application/json")
   )
 
-  info <- client$get(path = "info")
-  info_msg <- jsonlite::fromJSON(info$parse(encoding = "UTF-8"))
-  if (info$status_code == 401) {
-    Sys.unsetenv("FIELD_PASSWORD")
-  }
-  if (info$status_code != 200) {
-    stop(info_msg$reason)
-  }
+  ping_field(client)
 
   query <- list()
   if (!missing(category)) {
