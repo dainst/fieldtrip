@@ -81,3 +81,19 @@ handle_field_response <- function(response) {
     )
   }
 }
+
+
+#' Format R boolean to TypeScript/JavaScript notation
+#'
+#' @param bool
+#'
+#' @returns a character vector
+#' @keywords internal
+r_boolean_to_ts <- function(bool) {
+  stopifnot(is.logical(bool))
+  bool <- ifelse(is.na(bool), "false", bool)
+  bool <- ifelse(bool == TRUE, "true", bool)
+  bool <- ifelse(bool == FALSE, "false", bool)
+
+  return(bool)
+}

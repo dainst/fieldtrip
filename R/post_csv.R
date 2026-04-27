@@ -49,14 +49,7 @@ post_csv <- function(data, category, merge = TRUE,
     query <- append(query, list(category = category))
   }
   if (!missing(merge)) {
-    merge <- as.logical(merge)
-    if (isTRUE(merge)) {
-      merge <- "true"
-    } else if (isFALSE(merge)) {
-      merge <- "false"
-    } else {
-      stop("merge needs to be `TRUE` or `FALSE`")
-    }
+    merge <- r_boolean_to_ts(merge)
     query <- append(query, list(merge = merge))
   }
 

@@ -41,14 +41,7 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
     query <- append(query, list(context = context))
   }
   if (!missing(combineHierarchicalRelations)) {
-    combineHierarchicalRelations <- as.logical(combineHierarchicalRelations)
-    if (isTRUE(combineHierarchicalRelations)) {
-      combineHierarchicalRelations <- "true"
-    } else if (isFALSE(combineHierarchicalRelations)) {
-      combineHierarchicalRelations <- "false"
-    } else {
-      stop("combineHierarchicalRelations needs to be `TRUE` or `FALSE`")
-    }
+    combineHierarchicalRelations <- r_boolean_to_ts(combineHierarchicalRelations)
     query <- append(query, list(combineHierarchicalRelations = combineHierarchicalRelations))
   }
 
