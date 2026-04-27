@@ -70,6 +70,8 @@ make_field_client <- function(pwd) {
 #' @returns Nothing
 #' @keywords internal
 handle_field_response <- function(response) {
+  # TODO Should also handle success responses and give them as msg, esp.
+  # when used in post_csv()!
   if (response$status_code != 200) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
     if ("error" %in% names(msg)) {
