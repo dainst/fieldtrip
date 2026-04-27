@@ -1,7 +1,4 @@
-client <- crul::HttpClient$new(
-  url = "http://localhost:3000",
-  auth = crul::auth("R", pwd = "hallo")
-)
+client <- make_field_client(pwd = "test_pwd")
 check_result <- try(client$get("info")$status_code == 200, silent = TRUE)
 if (inherits(check_result, "try-error")) check_result <- FALSE
 skip_if_not(
@@ -11,7 +8,7 @@ skip_if_not(
 
 
 test_that("imports with API defaults when password is set", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   data <- get_csv()
   expect_equal(nrow(data), 1)
   expect_equal(data$identifier, c("test"))
@@ -24,7 +21,7 @@ test_that("fails when password is wrong", {
 })
 
 test_that("fails when category or context is not character(1)", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   expect_error(get_csv(category = c(1, 2, 3)), "character")
   expect_error(get_csv(context = c(1, 2, 3)), "character")
 
@@ -33,7 +30,7 @@ test_that("fails when category or context is not character(1)", {
 })
 
 test_that("returns field errors", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   expect_error(get_csv(category = "NotACategory"), "NotACategory")
   expect_error(get_csv(combineHierarchicalRelations = "NotBoolean"), "combineHierarchicalRelations")
   #expect_error(get_csv(context = "NotAContext"), "NotAContext")

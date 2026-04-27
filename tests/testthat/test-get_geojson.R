@@ -1,7 +1,4 @@
-client <- crul::HttpClient$new(
-  url = "http://localhost:3000",
-  auth = crul::auth("R", pwd = "hallo")
-)
+client <- make_field_client(pwd = "test_pwd")
 check_result <- try(client$get("info")$status_code == 200, silent = TRUE)
 if (inherits(check_result, "try-error")) check_result <- FALSE
 skip_if_not(
@@ -15,13 +12,13 @@ test_that("fails when password is wrong", {
 })
 
 test_that("fails when context is not character(1)", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   expect_error(get_geojson(context = c(1, 2, 3)), "character")
   expect_error(get_geojson(context = c("First", "Second")), "character")
 })
 
 test_that("returns field errors", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   expect_error(get_geojson(context = "NotAContext"), "NotAContext")
   expect_error(get_geojson(context = "SU0"), "SU0")
 })
@@ -31,7 +28,7 @@ test_that("returns field errors", {
 
 # ---------- Geometry
 test_that("returns string when sf is unavailable", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   with_mocked_bindings(
     requireNamespace = function(...) FALSE,
     .package = "base",
@@ -50,7 +47,7 @@ test_that("returns string when sf is unavailable", {
 # Only SF
 skip_if_not_installed("sf")
 test_that("returns sf when sf is available", {
-  Sys.setenv("FIELD_PASSWORD" = "hallo")
+  Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   info <- capture_output(result <- get_geojson(context = "T1"))
   expect_true(grepl("feature collection", info))
   expect_s3_class(result, "sf")
