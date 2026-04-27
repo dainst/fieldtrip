@@ -1,6 +1,6 @@
-# fieldtrip - Exchange Data between R and Field Desktop
+# Let your excavation data take a field trip!
 
-fieldtrip is an R Client for the Field Desktop API (see `API` in the [Field Desktop User Manual](https://field.idai.world/manual)). 
+**fieldtrip** is an R Client for the Field Desktop API (see `API` in the [Field Desktop User Manual](https://field.idai.world/manual)). 
 
 # Dependencies
 fieldtrip needs an [iDAI.field / Field Desktop-Client](https://github.com/dainst/idai-field) to be open on the same computer to work. Other than that, the package depends on [crul](https://cran.r-project.org/web/packages/crul/index.html) and [jsonlite](https://cran.r-project.org/web/packages/jsonlite/index.html), both available on CRAN and automatically installed as dependencies. [sf](https://cran.r-project.org/web/packages/sf/index.html) is recommended for processing Geodata after import, but only used if already installed. Consider installing it manually. 
