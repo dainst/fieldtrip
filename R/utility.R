@@ -80,6 +80,10 @@ handle_field_response <- function(response) {
       stop(msg)
     )
   }
+  if (grepl("application/json", response$response_headers$`content-type`)) {
+    msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
+    message(paste(names(msg), ": ", msg, "\n"))
+  }
 }
 
 

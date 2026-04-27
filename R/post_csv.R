@@ -36,7 +36,7 @@
 #' \dontrun{
 #' data <- post_csv(data, category = "Pottery", marge = TRUE)
 #' }
-post_csv <- function(data, category, merge = TRUE,
+post_csv <- function(data, category, merge,
                     permitDeletions = FALSE, ignoreUnconfiguredFields = TRUE,
                     operation) {
   pwd <- field_password()
@@ -44,13 +44,29 @@ post_csv <- function(data, category, merge = TRUE,
   ping_field(client)
 
   query <- list()
+  if (!missing(operation)) {
+    if (!is.character(operation) || length(operation) != 1) {
+      stop("`operation` is not a character of length 1")
+    }
+    query <- append(query, list(operation = operation))
+  }
   if (!missing(category)) {
-    if (!is.character(category) || length(category) != 1) stop("`category` is not a character of length 1")
+    if (!is.character(category) || length(category) != 1) {
+      stop("`category` is not a character of length 1")
+    }
     query <- append(query, list(category = category))
   }
   if (!missing(merge)) {
     merge <- r_boolean_to_ts(merge)
     query <- append(query, list(merge = merge))
+  }
+  if (!missing(permitDeletions)) {
+    permitDeletions <- r_boolean_to_ts(permitDeletions)
+    query <- append(query, list(permitDeletions = permitDeletions))
+  }
+  if (!missing(ignoreUnconfiguredFields)) {
+    ignoreUnconfiguredFields <- r_boolean_to_ts(ignoreUnconfiguredFields)
+    query <- append(query, list(ignoreUnconfiguredFields = ignoreUnconfiguredFields))
   }
 
   body <- paste(capture.output(
@@ -63,6 +79,4 @@ post_csv <- function(data, category, merge = TRUE,
                           headers = list("Content-Type" = "text/csv"))
 
   handle_field_response(response)
-
-  return(data)
 }

@@ -9,6 +9,16 @@ skip_if_not(
 test_that("", {
   coins <- get_csv("Coin")
   coins$processor <- "R Client"
+  # Coins will be nrow 2 - as it should be from test project
+  expect_message(
+    post_csv(coins, category = "Coin", merge = TRUE),
+    "successfulImports.*.2"
+  )
+})
+
+test_that("", {
+  coins <- get_csv("Coin")
+  coins$processor <- "R Client"
   expect_no_error(
     post_csv(coins, category = "Coin")
   )
