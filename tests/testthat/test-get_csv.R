@@ -33,6 +33,6 @@ test_that("returns field errors", {
   Sys.setenv("FIELD_PASSWORD" = "test_pwd")
   expect_error(get_csv(category = "NotACategory"), "NotACategory")
   expect_error(get_csv(combineHierarchicalRelations = "NotBoolean"), "combineHierarchicalRelations")
-  #expect_error(get_csv(context = "NotAContext"), "NotAContext")
-  #expect_error(get_csv(context = "SU0"), "SU0")
+  expect_error(get_csv(context = "NotAContext"), "NotAContext")
+  expect_error(get_csv(context = "SU0"), "SU0")
 })
