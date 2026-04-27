@@ -22,8 +22,8 @@ test_that("fails when context is not character(1)", {
 
 test_that("returns field errors", {
   Sys.setenv("FIELD_PASSWORD" = "hallo")
-  #expect_error(get_geojson(context = "NotAContext"), "NotAContext")
-  #expect_error(get_geojson(context = "SU0"), "SU0")
+  expect_error(get_geojson(context = "NotAContext"), "NotAContext")
+  expect_error(get_geojson(context = "SU0"), "SU0")
 })
 
 
