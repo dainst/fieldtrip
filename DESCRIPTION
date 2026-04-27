@@ -11,7 +11,7 @@ Authors@R: c(
   )
 Description: fieldtrip is an API client for the csv and geojson import 
     and export API of iDAI.field. 
-License: GPL (>= 3)
+License: AGPL (>= 3)
 Depends: 
     R (>= 4.0.0)
 Imports:
