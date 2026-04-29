@@ -53,7 +53,7 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   cat(response$parse(encoding = "UTF-8"), file = tmp, sep = "\n")
   close(tmp)
 
-  data <- read.csv(tmp_path)
+  data <- read.csv(tmp_path, na.strings = c("", " "))
   unlink(tmp_path)
 
   return(data)
