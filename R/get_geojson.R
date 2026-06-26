@@ -40,7 +40,7 @@ get_geojson <- function(context) {
   cat(response$parse(encoding = "UTF-8"), file = tmp)
   close(tmp)
 
-  if(requireNamespace("sf")) {
+  if(requireNamespace("sf", quietly = TRUE)) {
     data <- sf::st_read(tmp_path)
   } else {
     message("Package 'sf' unavailable. Returning raw geojson-string.")
