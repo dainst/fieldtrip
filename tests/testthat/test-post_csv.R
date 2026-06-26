@@ -5,6 +5,7 @@ skip_if_not(
   condition = check_result,
   message = "Field Desktop not available."
 )
+skip_if_not_test_project()
 
 test_that("", {
   coins <- get_csv("Coin")

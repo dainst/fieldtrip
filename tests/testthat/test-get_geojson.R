@@ -5,6 +5,7 @@ skip_if_not(
   condition = check_result,
   message = "Field Desktop not available."
 )
+skip_if_not_test_project()
 
 test_that("fails when password is wrong", {
   Sys.setenv("FIELD_PASSWORD" = "THIS_IS_NEVER_THE_PASSWORD")

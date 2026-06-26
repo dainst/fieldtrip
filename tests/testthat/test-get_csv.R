@@ -5,7 +5,7 @@ skip_if_not(
   condition = check_result,
   message = "Field Desktop not available."
 )
-
+skip_if_not_test_project()
 
 test_that("imports with API defaults when password is set", {
   Sys.setenv("FIELD_PASSWORD" = "test_pwd")
