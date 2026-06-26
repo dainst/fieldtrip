@@ -66,12 +66,16 @@ make_field_client <- function(pwd) {
 #' Stops and displays errors returned by field
 #'
 #' @param response HttpResponse
+#' @param quietly logical: should the response message be suppressed?
 #'
 #' @returns Response-msg as list
 #' @keywords internal
-handle_field_response <- function(response) {
+handle_field_response <- function(response, quietly = FALSE) {
   # TODO Should also handle success responses and give them as msg, esp.
   # when used in post_csv()!
+
+  stopifnot(is.logical(quietly))
+
   if (response$status_code != 200) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
     if ("error" %in% names(msg)) {
@@ -82,7 +86,9 @@ handle_field_response <- function(response) {
   }
   if (grepl("application/json", response$response_headers$`content-type`)) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
-    message(paste(names(msg), ": ", msg, "\n"))
+    if (isFALSE(quietly)) {
+      message(paste(names(msg), ": ", msg, "\n"))
+    }
     return(msg)
   } else {
     return(list(response = NA))
@@ -92,7 +98,7 @@ handle_field_response <- function(response) {
 
 #' Format R boolean to TypeScript/JavaScript notation
 #'
-#' @param bool
+#' @param bool R-boolean to be formated to TS/JS
 #'
 #' @returns a character vector
 #' @keywords internal

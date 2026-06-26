@@ -4,10 +4,12 @@
 \alias{handle_field_response}
 \title{Stops and displays errors returned by field}
 \usage{
-handle_field_response(response)
+handle_field_response(response, quietly = FALSE)
 }
 \arguments{
 \item{response}{HttpResponse}
+
+\item{quietly}{logical: should the response message be suppressed?}
 }
 \value{
 Response-msg as list
