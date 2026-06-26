@@ -78,5 +78,5 @@ post_csv <- function(data, category, merge,
                           body = body,
                           headers = list("Content-Type" = "text/csv"))
 
-  handle_field_response(response)
+  msg <- handle_field_response(response)
 }

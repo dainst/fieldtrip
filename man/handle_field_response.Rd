@@ -10,7 +10,7 @@ handle_field_response(response)
 \item{response}{HttpResponse}
 }
 \value{
-Nothing
+Response-msg as list
 }
 \description{
 Stops and displays errors returned by field

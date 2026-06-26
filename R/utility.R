@@ -67,7 +67,7 @@ make_field_client <- function(pwd) {
 #'
 #' @param response HttpResponse
 #'
-#' @returns Nothing
+#' @returns Response-msg as list
 #' @keywords internal
 handle_field_response <- function(response) {
   # TODO Should also handle success responses and give them as msg, esp.
@@ -83,6 +83,9 @@ handle_field_response <- function(response) {
   if (grepl("application/json", response$response_headers$`content-type`)) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
     message(paste(names(msg), ": ", msg, "\n"))
+    return(msg)
+  } else {
+    return(list(response = NA))
   }
 }
 

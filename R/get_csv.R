@@ -46,7 +46,7 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   }
 
   response <- client$get(path = "export/csv", query = query)
-  handle_field_response(response)
+  msg <- handle_field_response(response)
 
   tmp_path <- tempfile(fileext = ".csv")
   tmp <- file(tmp_path, "w")

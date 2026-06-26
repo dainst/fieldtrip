@@ -33,7 +33,7 @@ get_geojson <- function(context) {
   }
 
   response <- client$get(path = "export/geojson", query = query)
-  handle_field_response(response)
+  msg <- handle_field_response(response)
 
   tmp_path <- tempfile(fileext = ".geojson")
   tmp <- file(tmp_path, "w")
