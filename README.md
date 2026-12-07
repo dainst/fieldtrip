@@ -1,3 +1,7 @@
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/dainst/fieldtrip/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dainst/fieldtrip/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+  
 # Let your excavation data take a field trip!
 
 **fieldtrip** is an R Client for the Field Desktop API (see `API` in the [Field Desktop User Manual](https://field.idai.world/manual)). 
