@@ -1,4 +1,4 @@
-# Using fieldtrip: An R Client for Field Desktop
+# Using fieldtrip
 
 ## Introduction
 
