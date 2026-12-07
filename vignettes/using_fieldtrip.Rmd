@@ -1,7 +1,5 @@
 ---
 title: "Using fieldtrip: An R Client for Field Desktop"
-author: "Lisa Steinmann"
-date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Using fieldtrip}
