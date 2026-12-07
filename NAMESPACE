@@ -2,4 +2,5 @@
 
 export(get_csv)
 export(get_geojson)
+export(get_info)
 export(post_csv)
