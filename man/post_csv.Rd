@@ -14,6 +14,12 @@ post_csv(
 )
 }
 \arguments{
+\item{data}{category table (data.frame) to be exported to Field Desktop.
+Needs to have at a minimum and 'identifier' columns with values that
+are unique in each project database. All columns must conform to
+fields and their allowed values, see the Field Desktop manual on
+imports (csv).}
+
 \item{category}{category (character): The name of the category to which
 the data to be exported to Field Desktop belongs. Corresponds to the
 dropdown field "Category" in the import user interface in Field Desktop.
@@ -36,12 +42,6 @@ unconfigured fields are found. Corresponds to the checkbox
 the exported resources are to be assigned. Corresponds to the dropdown
 field "Assign data to an operation" in the import user interface in
 Field Desktop. (Default value: not set)}
-
-\item{context}{context (character): Specifies the context into which
-resources are to be exported. Possible values are "project" for the
-entire project or the identifier of an operation. Corresponds to the
-dropdown field "Context" in the import user interface in Field Desktop.
-(Default value: "project")}
 }
 \value{
 ...

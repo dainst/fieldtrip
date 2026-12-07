@@ -1,5 +1,5 @@
 ---
-title: "Using fieldtrip: An R Client for Field Desktop"
+title: "Using fieldtrip"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Using fieldtrip}
@@ -10,7 +10,6 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  fig.width = 12,
   comment = "#>",
   eval = FALSE  # Don't eval code (Field Desktop has to be available)
 )
