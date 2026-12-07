@@ -7,20 +7,35 @@ skip_if_not(
 )
 skip_if_not_test_project()
 
-test_that("", {
+test_that("imported data can be changed and posted", {
   coins <- get_csv("Coin")
   coins$processor <- "R Client"
-  # Coins will be nrow 2 - as it should be from test project
+  # We expect a message such as
+  #
+  # successfulImports :  2
+  # ignoredIdentifiers :  list()
   expect_message(
     post_csv(coins, category = "Coin", merge = TRUE),
-    "successfulImports.*.2"
+    paste0("successfulImports.*.", nrow(coins))
   )
 })
 
-test_that("", {
-  coins <- get_csv("Coin")
-  coins$processor <- "R Client"
+test_that("new resources can be added to one operation", {
+  to_post <- data.frame(
+    identifier = c("NewTestPlace1", "NewTestPlace2")
+  )
   expect_no_error(
-    post_csv(coins, category = "Coin")
+    suppressMessages(post_csv(to_post, category = "Place"))
   )
 })
+
+test_that("new resources can be added to multiple operations", {
+  to_post <- data.frame(
+    identifier = c("NewTestPottery1", "NewTestPottery2"),
+    relations.isChildOf = c("T1", "T2")
+  )
+  expect_no_error(
+    suppressMessages(post_csv(to_post, category = "Pottery"))
+  )
+})
+
