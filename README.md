@@ -5,7 +5,13 @@
 
 # Let your excavation data take a field trip!
 
-**fieldtrip** is an R Client for the Field Desktop API (see `API` in the [Field Desktop User Manual](https://field.idai.world/manual)). 
+**fieldtrip** is an R Client for the Field Desktop API, enabling: 
+
+- **Seamless data exchange** between R and Field Desktop. 
+- **bulk modification and addition**, e.g. for data migrations from other documentation software, data quality improvements, or transformation of legacy data.
+- **(Reproducible) data analysis** and **semi-automated workflows** in R. You have to write the same report every year? Instead of compiling everything manually, simply prepare a script and run it again each time with your updated / current data. 
+
+For more details, see the [Field Desktop User Manual](https://field.idai.world/manual) (API) or the [package documentation](https://dainst.github.io/fieldtrip/).
 
 ## Development Status
 
