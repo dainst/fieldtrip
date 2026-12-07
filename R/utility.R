@@ -73,9 +73,6 @@ make_field_client <- function(pwd) {
 #' @returns Response-msg as list
 #' @keywords internal
 handle_field_response <- function(response, quietly = FALSE) {
-  # TODO Should also handle success responses and give them as msg, esp.
-  # when used in post_csv()!
-
   stopifnot(is.logical(quietly))
 
   if (response$status_code != 200) {
