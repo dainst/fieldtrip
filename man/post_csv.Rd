@@ -15,30 +15,33 @@ post_csv(
 }
 \arguments{
 \item{category}{category (character): The name of the category to which
-the data to be imported into Field Desktop belongs. Corresponds to the
-dropdown field "Category" in the user interface. (Default value: "Project")}
+the data to be exported to Field Desktop belongs. Corresponds to the
+dropdown field "Category" in the import user interface in Field Desktop.
+(Default value: "Project")}
 
 \item{merge}{(boolean): Updates existing resources instead of creating
 new ones. Corresponds to the option "Update existing resources" in the
-user interface. (Default value: FALSE)}
+import user interface in Field Desktop. (Default value: FALSE)}
 
 \item{permitDeletions}{(boolean): Allows fields to be removed during import.
-Corresponds to the checkbox "Permit deletions" in the user
-interface. (Default value: FALSE)}
+Corresponds to the checkbox "Permit deletions" in the import user
+interface in Field Desktop. (Default value: FALSE)}
 
 \item{ignoreUnconfiguredFields}{(boolean): Does not abort the import if
 unconfigured fields are found. Corresponds to the checkbox
-"Ignore unconfigured fields" in the user interface. (Default value: FALSE)}
+"Ignore unconfigured fields" in the import user interface in Field Desktop.
+(Default value: FALSE)}
 
 \item{operation}{(character): The identifier of an operation to which
-the imported resources are to be assigned. Corresponds to the dropdown
-field "Assign data to an operation" in the user interface.
-(Default value: not set)}
+the exported resources are to be assigned. Corresponds to the dropdown
+field "Assign data to an operation" in the import user interface in
+Field Desktop. (Default value: not set)}
 
-\item{context}{context (character): Specifies the context from which
+\item{context}{context (character): Specifies the context into which
 resources are to be exported. Possible values are "project" for the
 entire project or the identifier of an operation. Corresponds to the
-dropdown field "Context" in the user interface. (Default value: "project")}
+dropdown field "Context" in the import user interface in Field Desktop.
+(Default value: "project")}
 }
 \value{
 ...
@@ -46,12 +49,12 @@ dropdown field "Context" in the user interface. (Default value: "project")}
 \description{
 Export a category table to the currently opened project database.
 The functionality corresponds to that of the import tool in Field Desktop
-that can be accessed via the menu "Tools" ➝ "Import". Detailed explanations
+that can be accessed via the menu \emph{Tools} > \emph{Import}. Detailed explanations
 of the options and formats can be found in the chapter "Import and Export".
 }
 \examples{
 \dontrun{
-data <- post_csv(data, category = "Pottery", marge = TRUE)
+data <- post_csv(data, category = "Pottery", merge = TRUE)
 }
 }
 \seealso{

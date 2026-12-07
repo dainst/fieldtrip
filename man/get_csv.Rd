@@ -8,18 +8,20 @@ get_csv(category, context, combineHierarchicalRelations)
 }
 \arguments{
 \item{category}{category (character): The name of the category whose data
-is to be exported. Only required for CSV export. Corresponds to the
-dropdown field "Category" in the user interface. (Default value: "Project")}
+is to be imported. Only required for CSV import. Corresponds to the
+dropdown field "Category" in the export user interface in Field Desktop.
+(Default value: "Project")}
 
 \item{context}{context (character): Specifies the context from which
-resources are to be exported. Possible values are "project" for the
+resources are to be imported. Possible values are "project" for the
 entire project or the identifier of an operation. Corresponds to the
-dropdown field "Context" in the user interface. (Default value: "project")}
+dropdown field "Context" in the export user interface in Field Desktop.
+(Default value: "project")}
 
 \item{combineHierarchicalRelations}{(boolean): Combines hierarchical
 relations into the simplified relation "isChildOf". Only available for CSV
-export. Corresponds to the checkbox "Combine hierarchical relations" in
-the user interface. (Default value: TRUE)}
+import. Corresponds to the checkbox "Combine hierarchical relations" in
+the export user interface in Field Desktop. (Default value: TRUE)}
 }
 \value{
 A data.frame of the requested csv export from Field Desktop.
@@ -27,8 +29,9 @@ A data.frame of the requested csv export from Field Desktop.
 \description{
 Import a category from the currently opened project database.
 The functionality corresponds to that of the export tool in Field Desktop
-that can be accessed via the menu "Tools" ➝ "Export". Detailed explanations
-of the options and formats can be found in the chapter "Import and Export".
+that can be accessed via the menu \emph{Tools} > \emph{Export}. Detailed explanations
+of the options and formats can be found in the manual chapter
+"Import and Export".
 }
 \examples{
 \dontrun{

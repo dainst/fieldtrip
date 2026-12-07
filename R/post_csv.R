@@ -2,30 +2,33 @@
 #'
 #' Export a category table to the currently opened project database.
 #' The functionality corresponds to that of the import tool in Field Desktop
-#' that can be accessed via the menu "Tools" ➝ "Import". Detailed explanations
+#' that can be accessed via the menu _Tools_ > _Import_. Detailed explanations
 #' of the options and formats can be found in the chapter "Import and Export".
 #'
 #' @param category category (character): The name of the category to which
-#'    the data to be imported into Field Desktop belongs. Corresponds to the
-#'    dropdown field "Category" in the user interface. (Default value: "Project")
-#' @param context context (character): Specifies the context from which
+#'    the data to be exported to Field Desktop belongs. Corresponds to the
+#'    dropdown field "Category" in the import user interface in Field Desktop.
+#'    (Default value: "Project")
+#' @param context context (character): Specifies the context into which
 #'    resources are to be exported. Possible values are "project" for the
 #'    entire project or the identifier of an operation. Corresponds to the
-#'    dropdown field "Context" in the user interface. (Default value: "project")
+#'    dropdown field "Context" in the import user interface in Field Desktop.
+#'    (Default value: "project")
 #'
 #' @param merge (boolean): Updates existing resources instead of creating
 #'    new ones. Corresponds to the option "Update existing resources" in the
-#'    user interface. (Default value: FALSE)
+#'    import user interface in Field Desktop. (Default value: FALSE)
 #' @param permitDeletions (boolean): Allows fields to be removed during import.
-#'    Corresponds to the checkbox "Permit deletions" in the user
-#'    interface. (Default value: FALSE)
+#'    Corresponds to the checkbox "Permit deletions" in the import user
+#'    interface in Field Desktop. (Default value: FALSE)
 #' @param ignoreUnconfiguredFields (boolean): Does not abort the import if
 #'    unconfigured fields are found. Corresponds to the checkbox
-#'    "Ignore unconfigured fields" in the user interface. (Default value: FALSE)
+#'    "Ignore unconfigured fields" in the import user interface in Field Desktop.
+#'    (Default value: FALSE)
 #' @param operation (character): The identifier of an operation to which
-#'    the imported resources are to be assigned. Corresponds to the dropdown
-#'    field "Assign data to an operation" in the user interface.
-#'    (Default value: not set)
+#'    the exported resources are to be assigned. Corresponds to the dropdown
+#'    field "Assign data to an operation" in the import user interface in
+#'    Field Desktop. (Default value: not set)
 #'
 #' @seealso <https://field.idai.world/manual>
 #'
@@ -34,7 +37,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' data <- post_csv(data, category = "Pottery", marge = TRUE)
+#' data <- post_csv(data, category = "Pottery", merge = TRUE)
 #' }
 post_csv <- function(data, category, merge,
                     permitDeletions = FALSE, ignoreUnconfiguredFields = TRUE,

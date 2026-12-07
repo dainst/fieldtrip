@@ -2,8 +2,9 @@
 #'
 #' Import geodata from the currently opened project database.
 #' The functionality corresponds to that of the export tool in Field Desktop
-#' that can be accessed via the menu "Tools" ➝ "Export". Detailed explanations
-#' of the options and formats can be found in the chapter "Import and Export".
+#' that can be accessed via the menu _Tools_ > _Export_. Detailed explanations
+#' of the options and formats can be found in the manual
+#' chapter "Import and Export".
 #'
 #' @inheritParams get_csv
 #'

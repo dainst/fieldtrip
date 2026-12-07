@@ -7,7 +7,7 @@
 r_boolean_to_ts(bool)
 }
 \arguments{
-\item{bool}{}
+\item{bool}{R-boolean to be formatted to TS/JS}
 }
 \value{
 a character vector

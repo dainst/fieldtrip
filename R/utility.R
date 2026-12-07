@@ -36,6 +36,8 @@ ping_field <- function(client) {
   info <- client$get(path = "info")
   info_msg <- jsonlite::fromJSON(info$parse(encoding = "UTF-8"))
   if (info$status_code == 401) {
+    # TODO this was a nice convenience idea but is also slightly
+    # unintuitive, no?
     Sys.unsetenv("FIELD_PASSWORD")
   }
   if (info$status_code != 200) {
@@ -98,7 +100,7 @@ handle_field_response <- function(response, quietly = FALSE) {
 
 #' Format R boolean to TypeScript/JavaScript notation
 #'
-#' @param bool R-boolean to be formated to TS/JS
+#' @param bool R-boolean to be formatted to TS/JS
 #'
 #' @returns a character vector
 #' @keywords internal

@@ -8,9 +8,10 @@ get_geojson(context)
 }
 \arguments{
 \item{context}{context (character): Specifies the context from which
-resources are to be exported. Possible values are "project" for the
+resources are to be imported. Possible values are "project" for the
 entire project or the identifier of an operation. Corresponds to the
-dropdown field "Context" in the user interface. (Default value: "project")}
+dropdown field "Context" in the export user interface in Field Desktop.
+(Default value: "project")}
 }
 \value{
 If package 'sf' is available: see \code{\link[sf:st_read]{sf::st_read()}}. If 'sf' is
@@ -20,8 +21,9 @@ as exported from Field Desktop via the GeoJSON export.
 \description{
 Import geodata from the currently opened project database.
 The functionality corresponds to that of the export tool in Field Desktop
-that can be accessed via the menu "Tools" ➝ "Export". Detailed explanations
-of the options and formats can be found in the chapter "Import and Export".
+that can be accessed via the menu \emph{Tools} > \emph{Export}. Detailed explanations
+of the options and formats can be found in the manual
+chapter "Import and Export".
 }
 \examples{
 \dontrun{
