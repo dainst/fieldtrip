@@ -1,6 +1,6 @@
 Package: fieldtrip
 Type: Package
-Title: Import from iDAI.field and Back (Title Case)
+Title: Import from Field Desktop (iDAI.field) and Back
 Version: 0.1.0.9000
 Authors@R: c(
     person(
@@ -9,8 +9,8 @@ Authors@R: c(
       role = c("aut", "cre")
     )
   )
-Description: fieldtrip is an API client for the csv and geojson import 
-    and export API of iDAI.field. 
+Description: An API client for the csv and geojson import 
+    and export API of Field Desktop (iDAI.field). 
 License: AGPL (>= 3)
 Depends: 
     R (>= 4.0.0)
@@ -21,9 +21,10 @@ Suggests:
     sf,
     knitr,
     rmarkdown,
+    dplyr,
     testthat (>= 3.0.0)
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
