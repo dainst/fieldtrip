@@ -52,12 +52,14 @@ get_csv <- function(category, context, combineHierarchicalRelations) {
   msg <- handle_field_response(response)
 
   tmp_path <- tempfile(fileext = ".csv")
+  on.exit(unlink(tmp_path), add = TRUE)
+
   tmp <- file(tmp_path, "w")
   cat(response$parse(encoding = "UTF-8"), file = tmp, sep = "\n")
   close(tmp)
 
   data <- read.csv(tmp_path, na.strings = c("", " "), check.names = FALSE)
-  unlink(tmp_path)
+
 
   return(data)
 }

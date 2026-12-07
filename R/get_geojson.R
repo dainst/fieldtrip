@@ -37,6 +37,8 @@ get_geojson <- function(context) {
   msg <- handle_field_response(response)
 
   tmp_path <- tempfile(fileext = ".geojson")
+  on.exit(unlink(tmp_path), add = TRUE)
+
   tmp <- file(tmp_path, "w")
   cat(response$parse(encoding = "UTF-8"), file = tmp)
   close(tmp)
@@ -48,7 +50,6 @@ get_geojson <- function(context) {
     data <- readLines(tmp_path, warn = FALSE)
   }
 
-  unlink(tmp_path)
   return(data)
 }
 
