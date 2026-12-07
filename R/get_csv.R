@@ -25,6 +25,8 @@
 #' @returns A data.frame of the requested csv export from Field Desktop.
 #' @export
 #'
+#' @importFrom utils read.csv
+#'
 #' @examples
 #' \dontrun{
 #' data <- get_csv(category = "Pottery")

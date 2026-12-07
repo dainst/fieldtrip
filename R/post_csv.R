@@ -35,6 +35,9 @@
 #' @returns ...
 #' @export
 #'
+#' @importFrom utils write.csv
+#' @importFrom utils capture.output
+#'
 #' @examples
 #' \dontrun{
 #' data <- post_csv(data, category = "Pottery", merge = TRUE)
