@@ -34,7 +34,7 @@ both available on CRAN and automatically installed as dependencies.
 recommended for processing Geodata after import, but only used if
 already installed. Consider installing it manually.
 
-# Installation
+# Installation & Documentation
 
 You can install the current version of fieldtrip from GitHub using
 `remotes`:
@@ -43,6 +43,16 @@ You can install the current version of fieldtrip from GitHub using
 
 remotes::install_github("dainst/fieldtrip", build_vignettes = TRUE)
 ```
+
+Check out the “Using fieldtrip” vignette in R:
+
+``` r
+
+vignette("using_fieldtrip")
+```
+
+You can also find it online, along with the [package
+reference](https://dainst.github.io/fieldtrip/).
 
 # Basic Workflow
 

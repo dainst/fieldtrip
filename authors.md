@@ -6,6 +6,9 @@
 
 ## Citation
 
+Source:
+[`DESCRIPTION`](https://github.com/dainst/idai-field/blob/main/DESCRIPTION)
+
 Steinmann L (2026). *fieldtrip: Import from Field Desktop (iDAI.field)
 and Back*. R package version 0.1.0.9000,
 <https://dainst.github.io/fieldtrip/>.

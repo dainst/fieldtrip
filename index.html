@@ -42,6 +42,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/dainst/idai-field/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -78,16 +79,20 @@ This package is under development and not ready to be released. Use at your own 
 <p>fieldtrip needs an <a href="https://github.com/dainst/idai-field" class="external-link">iDAI.field / Field Desktop-Client</a> to be open on the same computer to work. Other than that, the package depends on <a href="https://cran.r-project.org/web/packages/crul/index.html" class="external-link">crul</a> and <a href="https://cran.r-project.org/web/packages/jsonlite/index.html" class="external-link">jsonlite</a>, both available on CRAN and automatically installed as dependencies. <a href="https://cran.r-project.org/web/packages/sf/index.html" class="external-link">sf</a> is recommended for processing Geodata after import, but only used if already installed. Consider installing it manually.</p>
 </div>
 <div class="section level1">
-<h1 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+<h1 id="installation--documentation">Installation &amp; Documentation<a class="anchor" aria-label="anchor" href="#installation--documentation"></a>
 </h1>
 <p>You can install the current version of fieldtrip from GitHub using <code>remotes</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"dainst/fieldtrip"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Check out the “Using fieldtrip” vignette in R:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"using_fieldtrip"</span><span class="op">)</span></span></code></pre></div>
+<p>You can also find it online, along with the <a href="https://dainst.github.io/fieldtrip/">package reference</a>.</p>
 </div>
 <div class="section level1">
 <h1 id="basic-workflow">Basic Workflow<a class="anchor" aria-label="anchor" href="#basic-workflow"></a>
 </h1>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dainst.github.io/fieldtrip/">fieldtrip</a></span><span class="op">)</span></span>
 <span><span class="va">coins</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_csv.html">get_csv</a></span><span class="op">(</span>category <span class="op">=</span> <span class="st">"Coin"</span><span class="op">)</span></span>
 <span><span class="co"># Enter your synchronization password as prompted, see Tools &gt; Settings in Field Desktop.</span></span>
@@ -110,7 +115,14 @@ This package is under development and not ready to be released. Use at your own 
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">geodata</span><span class="op">)</span></span></code></pre></div>
 </div>
 
-  </main><aside class="col-md-3"><div class="license">
+  </main><aside class="col-md-3"><div class="links">
+<h2 data-toc-skip>Links</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/dainst/idai-field/" class="external-link">Browse source code</a></li>
+</ul>
+</div>
+
+<div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li><a href="LICENSE.html">Full license</a></li>

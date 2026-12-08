@@ -1,6 +1,6 @@
 # Get Info on Field Desktop
 
-Returns a
+Access Field Desktops 'info' endpoint.
 
 ## Usage
 
