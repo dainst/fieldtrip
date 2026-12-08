@@ -1,6 +1,6 @@
 #' Get Info on Field Desktop
 #'
-#' Returns a
+#' Access Field Desktops 'info' endpoint.
 #'
 #' @returns A list that contains the response of Field Desktop "info" endpoint.
 #' This holds:

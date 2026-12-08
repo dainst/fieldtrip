@@ -19,7 +19,7 @@ are tracked under this name.
 }
 }
 \description{
-Returns a
+Access Field Desktops 'info' endpoint.
 }
 \examples{
 \dontrun{
