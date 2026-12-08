@@ -2,6 +2,7 @@
 #'
 #' @returns chr
 #' @keywords internal
+#' @noRd
 #'
 #' @examples
 #' \dontrun{
@@ -24,6 +25,7 @@ field_password <- function() {
 #'
 #' @returns Nothing
 #' @keywords internal
+#' @noRd
 #'
 #' @examples
 #' \dontrun{
@@ -51,6 +53,7 @@ ping_field <- function(client) {
 #'
 #' @returns crul::HttpClient
 #' @keywords internal
+#' @noRd
 #'
 #' @examples
 #' \dontrun{
@@ -69,6 +72,7 @@ make_field_client <- function(pwd) {
 #'
 #' @param response HttpResponse
 #' @param quietly logical: should the response message be suppressed?
+#' @noRd
 #'
 #' @returns Response-msg as list
 #' @keywords internal
@@ -98,6 +102,7 @@ handle_field_response <- function(response, quietly = FALSE) {
 #' Format R boolean to TypeScript/JavaScript notation
 #'
 #' @param bool R-boolean to be formatted to TS/JS
+#' @noRd
 #'
 #' @returns a character vector
 #' @keywords internal
