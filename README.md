@@ -22,12 +22,18 @@ For more details, see the [Field Desktop User Manual](https://field.idai.world/m
 # Dependencies
 fieldtrip needs an [iDAI.field / Field Desktop-Client](https://github.com/dainst/idai-field) to be open on the same computer to work. Other than that, the package depends on [crul](https://cran.r-project.org/web/packages/crul/index.html) and [jsonlite](https://cran.r-project.org/web/packages/jsonlite/index.html), both available on CRAN and automatically installed as dependencies. [sf](https://cran.r-project.org/web/packages/sf/index.html) is recommended for processing Geodata after import, but only used if already installed. Consider installing it manually. 
 
-# Installation
+# Installation & Documentation
 You can install the current version of fieldtrip from GitHub using `remotes`:
 
 ``` r
 remotes::install_github("dainst/fieldtrip", build_vignettes = TRUE)
 ```
+
+Check out the "Using fieldtrip" vignette in R: 
+``` r
+vignette("using_fieldtrip")
+```
+You can also find it online, along with the [package reference](https://dainst.github.io/fieldtrip/). 
 
 # Basic Workflow
 
