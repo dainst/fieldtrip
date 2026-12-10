@@ -16,11 +16,11 @@ get_geojson(context)
 
 - context:
 
-  context (character): Specifies the context from which resources are to
-  be imported. Possible values are "project" for the entire project or
-  the identifier of an operation. Corresponds to the dropdown field
-  "Context" in the export user interface in Field Desktop. (Default
-  value: "project")
+  context (character, default: "project"): Specifies the context from
+  which resources are to be imported. Possible values are "project" for
+  the entire project or the identifier of an operation. Corresponds to
+  the dropdown field "Context" in the export user interface in Field
+  Desktop.
 
 ## Value
 

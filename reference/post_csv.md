@@ -30,10 +30,10 @@ post_csv(
 
 - category:
 
-  category (character): The name of the category to which the data to be
-  exported to Field Desktop belongs. Corresponds to the dropdown field
-  "Category" in the import user interface in Field Desktop. (Default
-  value: "Project")
+  category (character, default: "Project"): The name of the category to
+  which the data to be exported to Field Desktop belongs. Corresponds to
+  the dropdown field "Category" in the import user interface in Field
+  Desktop.
 
 - merge:
 
@@ -43,22 +43,22 @@ post_csv(
 
 - permitDeletions:
 
-  (boolean): Allows fields to be removed during import. Corresponds to
-  the checkbox "Permit deletions" in the import user interface in Field
-  Desktop. (Default value: FALSE)
+  (boolean, default: FALSE): Allows fields to be removed during import.
+  Corresponds to the checkbox "Permit deletions" in the import user
+  interface in Field Desktop.
 
 - ignoreUnconfiguredFields:
 
-  (boolean): Does not abort the import if unconfigured fields are found.
-  Corresponds to the checkbox "Ignore unconfigured fields" in the import
-  user interface in Field Desktop. (Default value: FALSE)
+  (boolean, default: FALSE): Does not abort the import if unconfigured
+  fields are found. Corresponds to the checkbox "Ignore unconfigured
+  fields" in the import user interface in Field Desktop.
 
 - operation:
 
-  (character): The identifier of an operation to which the exported
-  resources are to be assigned. Corresponds to the dropdown field
-  "Assign data to an operation" in the import user interface in Field
-  Desktop. (Default value: not set)
+  (character, no default): The identifier of an operation to which the
+  exported resources are to be assigned. Corresponds to the dropdown
+  field "Assign data to an operation" in the import user interface in
+  Field Desktop.
 
 ## Value
 

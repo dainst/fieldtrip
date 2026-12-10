@@ -16,25 +16,25 @@ get_csv(category, context, combineHierarchicalRelations)
 
 - category:
 
-  category (character): The name of the category whose data is to be
-  imported. Only required for CSV import. Corresponds to the dropdown
-  field "Category" in the export user interface in Field Desktop.
-  (Default value: "Project")
+  category (character, default: "Project"): The name of the category
+  whose data is to be imported. Only required for CSV import.
+  Corresponds to the dropdown field "Category" in the export user
+  interface in Field Desktop.
 
 - context:
 
-  context (character): Specifies the context from which resources are to
-  be imported. Possible values are "project" for the entire project or
-  the identifier of an operation. Corresponds to the dropdown field
-  "Context" in the export user interface in Field Desktop. (Default
-  value: "project")
+  context (character, default: "project"): Specifies the context from
+  which resources are to be imported. Possible values are "project" for
+  the entire project or the identifier of an operation. Corresponds to
+  the dropdown field "Context" in the export user interface in Field
+  Desktop.
 
 - combineHierarchicalRelations:
 
-  (boolean): Combines hierarchical relations into the simplified
-  relation "isChildOf". Only available for CSV import. Corresponds to
-  the checkbox "Combine hierarchical relations" in the export user
-  interface in Field Desktop. (Default value: TRUE)
+  (boolean, default: TRUE): Combines hierarchical relations into the
+  simplified relation "isChildOf". Only available for CSV import.
+  Corresponds to the checkbox "Combine hierarchical relations" in the
+  export user interface in Field Desktop.
 
 ## Value
 
