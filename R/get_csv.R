@@ -6,19 +6,17 @@
 #' of the options and formats can be found in the manual chapter
 #' "Import and Export".
 #'
-#' @param category category (character): The name of the category whose data
+#' @param category category (character, default: "Project"): The name of the category whose data
 #'    is to be imported. Only required for CSV import. Corresponds to the
 #'    dropdown field "Category" in the export user interface in Field Desktop.
-#'    (Default value: "Project")
-#' @param context context (character): Specifies the context from which
+#' @param context context (character, default: "project"): Specifies the context from which
 #'    resources are to be imported. Possible values are "project" for the
 #'    entire project or the identifier of an operation. Corresponds to the
 #'    dropdown field "Context" in the export user interface in Field Desktop.
-#'    (Default value: "project")
-#' @param combineHierarchicalRelations  (boolean): Combines hierarchical
+#' @param combineHierarchicalRelations  (boolean, default: TRUE): Combines hierarchical
 #'    relations into the simplified relation "isChildOf". Only available for CSV
 #'    import. Corresponds to the checkbox "Combine hierarchical relations" in
-#'    the export user interface in Field Desktop. (Default value: TRUE)
+#'    the export user interface in Field Desktop.
 #'
 #' @seealso <https://field.idai.world/manual>
 #'

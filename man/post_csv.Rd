@@ -20,28 +20,26 @@ are unique in each project database. All columns must conform to
 fields and their allowed values, see the Field Desktop manual on
 imports (csv).}
 
-\item{category}{category (character): The name of the category to which
+\item{category}{category (character, default: "Project"): The name of the category to which
 the data to be exported to Field Desktop belongs. Corresponds to the
-dropdown field "Category" in the import user interface in Field Desktop.
-(Default value: "Project")}
+dropdown field "Category" in the import user interface in Field Desktop.}
 
 \item{merge}{(boolean): Updates existing resources instead of creating
 new ones. Corresponds to the option "Update existing resources" in the
 import user interface in Field Desktop. (Default value: FALSE)}
 
-\item{permitDeletions}{(boolean): Allows fields to be removed during import.
+\item{permitDeletions}{(boolean, default: FALSE): Allows fields to be removed during import.
 Corresponds to the checkbox "Permit deletions" in the import user
-interface in Field Desktop. (Default value: FALSE)}
+interface in Field Desktop.}
 
-\item{ignoreUnconfiguredFields}{(boolean): Does not abort the import if
+\item{ignoreUnconfiguredFields}{(boolean, default: FALSE): Does not abort the import if
 unconfigured fields are found. Corresponds to the checkbox
-"Ignore unconfigured fields" in the import user interface in Field Desktop.
-(Default value: FALSE)}
+"Ignore unconfigured fields" in the import user interface in Field Desktop.}
 
-\item{operation}{(character): The identifier of an operation to which
+\item{operation}{(character, no default): The identifier of an operation to which
 the exported resources are to be assigned. Corresponds to the dropdown
 field "Assign data to an operation" in the import user interface in
-Field Desktop. (Default value: not set)}
+Field Desktop.}
 }
 \value{
 ...

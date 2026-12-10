@@ -11,24 +11,22 @@
 #'    fields and their allowed values, see the Field Desktop manual on
 #'    imports (csv).
 #'
-#' @param category category (character): The name of the category to which
+#' @param category category (character, default: "Project"): The name of the category to which
 #'    the data to be exported to Field Desktop belongs. Corresponds to the
 #'    dropdown field "Category" in the import user interface in Field Desktop.
-#'    (Default value: "Project")
 #' @param merge (boolean): Updates existing resources instead of creating
 #'    new ones. Corresponds to the option "Update existing resources" in the
 #'    import user interface in Field Desktop. (Default value: FALSE)
-#' @param permitDeletions (boolean): Allows fields to be removed during import.
+#' @param permitDeletions (boolean, default: FALSE): Allows fields to be removed during import.
 #'    Corresponds to the checkbox "Permit deletions" in the import user
-#'    interface in Field Desktop. (Default value: FALSE)
-#' @param ignoreUnconfiguredFields (boolean): Does not abort the import if
+#'    interface in Field Desktop.
+#' @param ignoreUnconfiguredFields (boolean, default: FALSE): Does not abort the import if
 #'    unconfigured fields are found. Corresponds to the checkbox
 #'    "Ignore unconfigured fields" in the import user interface in Field Desktop.
-#'    (Default value: FALSE)
-#' @param operation (character): The identifier of an operation to which
+#' @param operation (character, no default): The identifier of an operation to which
 #'    the exported resources are to be assigned. Corresponds to the dropdown
 #'    field "Assign data to an operation" in the import user interface in
-#'    Field Desktop. (Default value: not set)
+#'    Field Desktop.
 #'
 #' @seealso <https://field.idai.world/manual>
 #'

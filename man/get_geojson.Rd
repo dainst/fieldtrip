@@ -7,11 +7,10 @@
 get_geojson(context)
 }
 \arguments{
-\item{context}{context (character): Specifies the context from which
+\item{context}{context (character, default: "project"): Specifies the context from which
 resources are to be imported. Possible values are "project" for the
 entire project or the identifier of an operation. Corresponds to the
-dropdown field "Context" in the export user interface in Field Desktop.
-(Default value: "project")}
+dropdown field "Context" in the export user interface in Field Desktop.}
 }
 \value{
 If package 'sf' is available: see \code{\link[sf:st_read]{sf::st_read()}}. If 'sf' is
