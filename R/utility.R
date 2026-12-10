@@ -81,11 +81,7 @@ handle_field_response <- function(response, quietly = FALSE) {
 
   if (response$status_code != 200) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
-    if ("error" %in% names(msg)) {
-      stop(msg$error)
-    } else (
-      stop(msg)
-    )
+    stop(msg)
   }
   if (grepl("application/json", response$response_headers$`content-type`)) {
     msg <- jsonlite::fromJSON(response$parse(encoding = "UTF-8"))
